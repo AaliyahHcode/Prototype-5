@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CamFollow : MonoBehaviour
 {
-    public Transform target;
+    private Transform target;
 
     private void LateUpdate()
     {

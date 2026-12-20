@@ -3,12 +3,11 @@ using UnityEngine.InputSystem;
 
 public class PickupItem : MonoBehaviour
 {
-    [SerializeField] private string itemName;
-    [SerializeField] private string playerTag = "Player1";
+    [SerializeField] private string itemName = "crowbar";
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag(playerTag))
+        if (!other.CompareTag("Player1") && !other.CompareTag("Player2"))
             return;
 
         Inventory inventory = other.GetComponent<Inventory>();

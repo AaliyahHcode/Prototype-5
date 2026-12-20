@@ -20,15 +20,30 @@ public class Controls : MonoBehaviour
     }
 
     // Called by PlayerInput
-    public void OnMove(InputValue value)
+    private void Update()
     {
-        moveInput = value.Get<Vector2>(); // Store movement input
-        // Debug.Log(moveInput); it prints so teh move is getting detectted i know that much
+        moveInput = Vector2.zero;
+        if (Keyboard.current == null) return;
+        if (CompareTag("Player1"))
+        {
+            if (Keyboard.current.wKey.isPressed) moveInput.y = 1;
+            if (Keyboard.current.sKey.isPressed) moveInput.y = -1;
+            if (Keyboard.current.aKey.isPressed) moveInput.x = -1;
+            if (Keyboard.current.dKey.isPressed) moveInput.x = 1;
+        }
+        if (CompareTag("Player2"))
+        {
+            if (Keyboard.current.upArrowKey.isPressed) moveInput.y = 1;
+            if (Keyboard.current.downArrowKey.isPressed) moveInput.y = -1;
+            if (Keyboard.current.leftArrowKey.isPressed) moveInput.x = -1;
+            if (Keyboard.current.rightArrowKey.isPressed) moveInput.x = 1;
+        }
     }
+   
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * moveSpeed; // move using rb
+        rb.linearVelocity = moveInput.normalized * moveSpeed; // move using rb
     }
 }
 
